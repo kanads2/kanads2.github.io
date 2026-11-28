@@ -1,0 +1,981 @@
+
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.83in,top=0.71in,bottom=0.69in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+
+\definecolor{accent}{HTML}{203C58}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+\setlist[itemize]{
+    leftmargin=1.45em,
+    topsep=2pt,
+    itemsep=1pt,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+\titleformat{\section}
+{\bfseries\color{accent}\large}
+{}{0pt}{}
+[\vspace{1pt}\color{accent}\titlerule]
+
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\thepage}
+
+% Entry formatting
+\newcommand{\entry}[2]{%
+\noindent
+\begin{tabularx}{\linewidth}
+{@{}X@{\hspace{0.65em}}r@{}}
+\textbf{#1} & \textit{#2}
+\end{tabularx}
+\par\vspace{1pt}
+}
+
+\newcommand{\role}[2]{%
+\Needspace{4\baselineskip}
+\entry{#1}{#2}
+}
+
+% Teaching entries
+\newcommand{\teachentry}[3]{%
+\Needspace{4\baselineskip}
+\noindent
+\begin{tabularx}{\linewidth}
+{@{}X@{\hspace{0.65em}}r@{}}
+\textbf{#1} & \textit{#3}
+\end{tabularx}
+\par
+\noindent\textit{#2}\par\vspace{2pt}
+}
+
+% Numbered publications
+\newcounter{pubnum}
+
+\newcommand{\pub}[3]{%
+\par
+\begin{samepage}
+\refstepcounter{pubnum}
+\noindent\hangindent=1.85em\hangafter=1
+\makebox[1.85em][l]{\thepubnum.}%
+#1. \emph{#2}. #3\par
+\end{samepage}\vspace{2pt}
+}
+
+\newcommand{\KS}{\textbf{Kanad Sarkar}}
+\newcommand{\doi}[1]{DOI: \href{https://doi.org/#1}{#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\begin{document}
+
+%===========================================
+% HEADER
+%===========================================
+
+\begin{center}
+
+{\LARGE\bfseries Kanad Sarkar}\\[7pt]
+
+\href{mailto:kanads2@illinois.edu}
+{kanads2@illinois.edu}
+\quad $\vert$ \quad
+\href{mailto:sarkar.kanad@gmail.com}
+{sarkar.kanad@gmail.com}\\[2pt]
+
+\href{https://kanads2.github.io}
+{kanads2.github.io}
+\quad $\vert$ \quad
+\href{https://scholar.google.com/citations?user=NGwON4cAAAAJ}
+{Google Scholar}
+\quad $\vert$ \quad
+\href{https://www.linkedin.com/in/kanad-sarkar-b63655a5/}
+{LinkedIn}
+
+\end{center}
+
+\vspace{-3pt}
+
+%===========================================
+% RESEARCH INTERESTS
+%===========================================
+
+\section*{Research Interests}
+
+Online learning and adaptive estimation;
+nonlinear and low-dimensional representations;
+ML-assisted tracking and control;
+optimization for adaptive and dynamical systems;
+statistical signal processing.
+Applications include acoustic sensing and active noise control.
+
+%===========================================
+% EDUCATION
+%===========================================
+
+\section*{Education}
+
+\entry{
+University of Illinois Urbana-Champaign ---
+Ph.D. in Electrical Engineering
+}{Expected 2027}
+
+Proposed dissertation:
+\emph{Nonlinearly Constrained Adaptive Filtering:
+Learning, Estimation, and Control}.\\
+Advisors: Andrew C. Singer and Ryan M. Corey.
+Doctoral preliminary examination passed April 2026.
+
+\entry{
+University of Illinois Urbana-Champaign ---
+M.S. in Electrical Engineering
+}{December 2023}
+
+Advisor: Andrew C. Singer
+\hfill GPA: 3.83
+
+\entry{
+University of Illinois Urbana-Champaign ---
+B.S. in Computer Engineering
+}{May 2021}
+
+GPA: 3.79; graduated with Honors.
+
+%===========================================
+% RESEARCH EXPERIENCE
+%===========================================
+
+\section*{Research and Professional Experience}
+
+\role{
+Doctoral Researcher ---
+Adaptive Filtering with Learned Nonlinear Representations: Methods for Online Estimation and Control
+}{2023--present}
+
+\textit{
+University of Illinois Urbana-Champaign |
+Advisors: Andrew C. Singer and Ryan M. Corey
+}
+
+\begin{itemize}
+
+\item
+\textbf{Learning-constrained online estimation.}
+Developed adaptive filtering methods that constrain
+high-dimensional filter estimates to nonlinear,
+low-dimensional representations learned from data.
+Used neural decoders to parameterize filters through
+adaptive latent coordinates.
+Investigated latent least-mean-squares (LMS),
+extended Kalman filtering (EKF), and filtered-x LMS
+(FxLMS) for online system identification, tracking,
+and control.
+
+\item
+\textbf{Optimization and nonlinear adaptation.}
+Developed a normalized latent-LMS update using
+a Gauss--Newton approximation of the Laplacian.
+Investigated how nonlinear decoder parameterizations
+affect adaptation dynamics and estimation within
+learned families of filters.
+
+\item
+\textbf{Representation learning for adaptation.}
+Investigated how nonlinear representation training
+influences subsequent online estimation.
+Compared reconstruction, mixup, and simplicial
+regularization while holding decoder architectures
+and adaptation algorithms fixed.
+Observed improvements in transient convergence and
+tracking on simulated and measured room impulse
+responses, with tradeoffs in steady-state estimation
+error (MLSP 2026).
+
+\item
+\textbf{Joint online estimation and adaptive control.}
+Extended auxiliary-noise-free simultaneous
+secondary-path modeling and active noise control
+to learned low-dimensional representations of primary
+and secondary acoustic paths.
+Compared latent LMS and latent EKF with
+full-dimensional estimators under abrupt path changes
+and continuous source or sensor motion
+(submitted to ICASSP 2027).
+
+\item
+\textbf{Experimental evaluation and limitations.}
+In 100-trial experiments at 20 dB SNR,
+latent EKF achieved approximately $-20$ dB
+secondary-path misalignment following an abrupt
+path change, compared with $-4$ dB for
+full-dimensional Kalman filtering.
+Investigated controller-tracking limitations under
+increasing source or sensor motion, including
+limitations that persisted when the true secondary
+path was provided.
+
+\end{itemize}
+
+%===========================================
+% MASTER'S RESEARCH
+%===========================================
+
+\role{
+Master's Researcher ---
+Geometric Array Inference and Semi-Supervised Learning
+}{2021--2023}
+
+\textit{
+University of Illinois Urbana-Champaign |
+Advisor: Andrew C. Singer
+}
+
+\begin{itemize}
+
+\item
+Investigated locally linear relationships between
+relative transfer functions and microphone-array
+deformations in reverberant environments, providing
+a basis for inferring array geometry from acoustic
+measurements.
+
+\item
+Applied graph-Laplacian semi-supervised learning
+to estimate array-deformation parameters from
+partially labeled acoustic measurements, using
+relative transfer functions as acoustic fingerprints.
+Developed and evaluated a data-driven framework for
+microphone-array shape identification; related work
+received the Best POMA Paper Award.
+
+\end{itemize}
+
+%===========================================
+% COLLABORATIVE RESEARCH
+%===========================================
+
+\Needspace{5\baselineskip}
+
+\textbf{Collaborative Research ---
+Acoustic Signal Processing and Automated Data Collection}
+
+\begin{itemize}
+
+\item
+Contributed to research problem formulation,
+methodological discussions, and literature analysis
+in collaborative acoustic signal processing projects.
+
+\item
+Helped guide undergraduate collaborators developing
+a mechatronic platform for automated acoustic data
+collection and framing repeatable experiments in
+dynamic acoustic environments.
+Related work appeared at IWAENC 2022, with follow-on
+work submitted to ICASSP 2027.
+
+\end{itemize}
+
+%===========================================
+% UNDERGRADUATE RESEARCH
+%===========================================
+
+\role{
+Undergraduate Researcher ---
+Augmented Listening and
+Laser-Based Spatial Audio
+}{2020--2021}
+
+\begin{itemize}
+
+\item
+Investigated time-of-flight LiDAR sensing
+for sound recovery and spatial audio processing;
+contributed to a wearable microphone-array
+research platform.
+
+\item
+Computed multichannel Wiener-filter coefficients
+for embedded implementation with FPGA FIR
+filter banks.
+
+\end{itemize}
+
+\role{
+Undergraduate Researcher ---
+Ultrasound Communications and Localization
+}{2018--2019}
+
+\begin{itemize}
+
+\item
+Investigated ultrasound communication
+through biological tissue and
+delay-and-sum beamforming for localization;
+supported by the Illinois Scholars
+Undergraduate Researchers program
+and laboratory funding.
+
+\end{itemize}
+
+\role{
+Graphics Hardware Engineer Intern, Intel
+}{May--August 2019}
+
+\begin{itemize}
+
+\item
+Developed a Universal Verification Methodology
+(UVM) environment for RTL verification
+of a graphics-card message-communication
+subsystem.
+
+\end{itemize}
+
+%===========================================
+% AWARDS
+%===========================================
+
+\section*{Honors, Awards, and Research Funding}
+
+\begin{itemize}
+
+\item
+\textbf{Best Student Presentation Award},
+Acoustical Society of America Meeting,
+December 2025, for
+\emph{An Empirical Comparison of Latent
+Adaptive Filters for Acoustic System
+Identification and Tracking}.
+
+\item
+\textbf{Graduate College Dissertation
+Travel Grant},
+University of Illinois Urbana-Champaign,
+2025 (\$1,977).
+
+\item
+\textbf{Best POMA Paper Award},
+\href{https://pubs.aip.org/asa/poma/pages/competition}{POMA Student Paper Competition}
+(Signal Processing),
+183rd Acoustical Society of America
+Meeting, Nashville, 2022, for
+\emph{Measuring and Exploiting the
+Locally Linear Mapping between Relative
+Transfer Functions and Array Deformations}.
+
+\end{itemize}
+
+
+%===========================================
+% TEACHING
+%===========================================
+
+\section*{Teaching Experience}
+
+\teachentry{
+Teaching Assistant ---
+Information Theory (ECE 563)
+}{
+University of Illinois Urbana-Champaign
+}{Fall 2024}
+
+\begin{itemize}
+
+\item
+Led weekly recitations on information-theoretic
+concepts and problem-solving methods; held office
+hours and evaluated assignments and examinations.
+
+\end{itemize}
+
+\teachentry{
+Guest Lecturer ---
+Adaptive Digital Filters (ECE 516)
+}{
+University of Illinois Chicago
+}{Fall 2025}
+
+\begin{itemize}
+
+\item
+Delivered a guest lecture connecting adaptive
+filtering with machine learning, emphasizing online
+parameter estimation and distinctions from
+conventional neural-network training.
+
+\end{itemize}
+
+\teachentry{
+Course Assistant ---
+Computer Systems Engineering (ECE 391)
+}{
+University of Illinois Urbana-Champaign
+}{2020--2021}
+
+\teachentry{
+Course Assistant ---
+Electronic Music Synthesis (ECE 402)
+}{
+University of Illinois Urbana-Champaign
+}{2020--2021}
+
+\Needspace{7\baselineskip}
+\section*{Research Mentorship}
+
+\begin{itemize}
+
+\item
+Mentored an undergraduate bachelor's
+thesis on adaptive filtering for
+cancellation of identified audio signals
+in a hearing device, providing guidance
+on algorithm selection and research
+development.
+
+\item
+Guided undergraduate collaborators
+on research questions, relevant
+literature, and communication of
+findings for an automated acoustic
+data-collection project.
+
+\end{itemize}
+
+%===========================================
+% OUTREACH
+%===========================================
+
+\Needspace{9\baselineskip}
+\section*{Outreach and Scientific Training}
+
+\teachentry{
+Teaching Assistant ---
+Ocean Acoustics Summer in Southampton
+(OASiS) Bootcamp
+}{
+Stony Brook University
+}{2025--2026}
+
+\begin{itemize}
+
+\item
+Provided hands-on instruction in
+experimental ocean acoustics,
+including hydrophone calibration,
+acoustic array construction,
+experimental planning, and analysis
+of underwater acoustic measurements.
+
+\item
+Supported boat-based field exercises
+in acoustic source and receiver-array
+deployment, data collection, and
+direction-of-arrival estimation.
+Assisted with workshop organization.
+
+\end{itemize}
+
+\Needspace{3\baselineskip}
+
+\textbf{OASiS Bootcamp Participant}
+\hfill \textit{2024}\\
+\textit{Stony Brook University}
+
+%===========================================
+% SERVICE
+%===========================================
+
+\section*{Professional Service and Memberships}
+Reviewer (ten papers), \emph{ICASSP 2027}\\
+Reviewer,
+\emph{IEEE Transactions on Control
+Systems Technology}.\\
+IEEE Student Member.
+
+%===========================================
+% PUBLICATIONS
+%===========================================
+
+\section*{Peer-Reviewed Conference Publications}
+
+\pub
+{\KS, Manan Mittal, Ryan M. Corey,
+and Andrew C. Singer}
+{How Convex-Combination Decoder
+Training Shapes Latent Adaptive
+Filter Dynamics}
+{IEEE International Workshop on
+Machine Learning for Signal Processing
+(MLSP), 2026.}
+
+\pub
+{\KS, Austin Lu, Manan Mittal,
+Yongjie Zhuang, Ryan M. Corey,
+and Andrew C. Singer}
+{Latent FxLMS: Accelerating Active
+Noise Control with Neural Adaptive Filters}
+{Forum Acusticum / EuroNoise,
+June 2025, pp. 4087--4094.
+\arxiv{2507.03854}.}
+
+\pub
+{Ryan M. Corey, Manan Mittal,
+\KS, and Andrew C. Singer}
+{Cooperative Speech Separation
+With a Microphone Array and
+Asynchronous Wearable Devices}
+{INTERSPEECH, 2022, pp. 5398--5402.
+\doi{10.21437/Interspeech.2022-11025}.}
+
+\pub
+{Ryan M. Corey, Manan Mittal,
+\KS, and Andrew C. Singer}
+{Adaptive Crosstalk Cancellation and
+Spatialization for Dynamic Group
+Conversation Enhancement Using
+Mobile and Wearable Devices}
+{IWAENC, 2022.
+\doi{10.1109/IWAENC53105.2022.9914773}.}
+
+\pub
+{Austin Lu, Ethaniel Moore,
+Arya Nallanthighall, \KS,
+Manan Mittal, Ryan M. Corey,
+Paris Smaragdis, and Andrew C. Singer}
+{Mechatronic Generation of Datasets
+for Acoustics Research}
+{IWAENC, 2022.
+\doi{10.1109/IWAENC53105.2022.9914771};
+\arxiv{2310.00587}.}
+
+\pub
+{\KS, Ryan M. Corey,
+and Andrew C. Singer}
+{Utilizing Time-of-Flight LIDARs
+for Spatial Audio Processing}
+{Asilomar Conference on Signals,
+Systems, and Computers, 2021, pp. 1388--1392.
+\doi{10.1109/IEEECONF53345.2021.9723358}.}
+
+%===========================================
+% SUBMITTED MANUSCRIPTS
+%===========================================
+
+\section*{Manuscripts Submitted for Review}
+
+\pub
+{\KS, Manan Mittal, Ryan M. Corey,
+and Andrew C. Singer}
+{Latent Adaptive Filters for
+Auxiliary-Noise-Free Online
+Secondary-Path Modeling in
+Active Noise Control}
+{Submitted to IEEE ICASSP 2027;
+under review.}
+
+\pub
+{Ningyuan Yang, Yize Li, Pu Zhao,
+Diego A. Cuji, \KS, Ryan M. Corey,
+Xue Lin, and Andrew C. Singer}
+{P2Flow: Phoneme-Aware Progressive
+Flow Matching for Extreme
+Speech Super-Resolution}
+{Submitted to IEEE ICASSP 2027.
+\arxiv{2609.24138}.}
+
+\pub
+{Yuezhong Xu, Austin Lu, \KS,
+Manan Mittal, Rajesh Rameshbabu,
+Rashen Fernando, Brian Reeder,
+Kreg Jallorina, Andrew C. Singer,
+and Ryan M. Corey}
+{Accelerating Dynamic Audio Research
+with a Motion-Replicating Robotic
+Dummy Head}
+{Submitted to IEEE ICASSP 2027.}
+
+%===========================================
+% PREPRINTS
+%===========================================
+
+\Needspace{6\baselineskip}
+\section*{Preprints}
+
+\pub
+{Manan Mittal, \KS, Ryan M. Corey,
+John R. Buck, and Andrew C. Singer}
+{Universal Short-Time Fourier Transform:
+Data-Adaptive Window-Length Selection
+for Time-Frequency Analysis}
+{\arxiv{2610.37795}, October 2026.}
+
+\pub
+{Austin Lu, \KS, Yongjie Zhuang,
+Leo Lin, Ryan M. Corey,
+and Andrew C. Singer}
+{Accelerating Audio Research with
+Robotic Dummy Heads}
+{\arxiv{2505.04548}, May 2025.}
+
+%===========================================
+% CONFERENCE ABSTRACTS
+%===========================================
+
+% Keep the section heading with the first
+% publication, avoiding an orphaned heading
+% at the bottom of a page.
+
+\Needspace{9\baselineskip}
+\section*{Conference Abstracts and Meeting Proceedings}
+
+\pub
+{Rashen Fernando, Rajesh Rameshbabu,
+\KS, Manan Mittal, Andrew C. Singer,
+and Ryan M. Corey}
+{Room Impulse Response Interpolation
+Using a Time-Warping Neural Network}
+{Proceedings of Meetings on Acoustics,
+60, 030004, 2025.
+\doi{10.1121/2.0002312}.}
+
+\pub
+{Austin Lu, \KS, Manan Mittal,
+Ryan M. Corey, Paris Smaragdis,
+and Andrew C. Singer}
+{Denoising Bandwidth Extension
+via Fusion of Air and Bone Microphones}
+{Proceedings of Meetings on Acoustics,
+51, 050010, 2025.
+\doi{10.1121/2.0002023}.}
+
+\pub
+{Manan Mittal, \KS, Austin Lu,
+Ryan M. Corey, and Andrew C. Singer}
+{Frame-by-Frame Mixture of Beamformers
+for Source Separation}
+{Proceedings of Meetings on Acoustics,
+51, 050007, 2023.
+\doi{10.1121/2.0001781}.}
+
+\pub
+{\KS, Manan Mittal, Ryan M. Corey,
+and Andrew C. Singer}
+{Measuring and Exploiting the Locally
+Linear Mapping between Relative
+Transfer Functions and Array Deformations}
+{Proceedings of Meetings on Acoustics,
+50, 055001, 2022.
+\doi{10.1121/2.0001707}.
+Best POMA Student Paper Award.}
+
+\pub
+{\KS, Ryan M. Corey,
+and Andrew C. Singer}
+{Spatial Acoustic Processing with a
+Laser Distance Sensor Using
+a Tympan Device}
+{Journal of the Acoustical Society
+of America, 150(4), A267, 2021 (meeting abstract).
+\doi{10.1121/10.0008245}.}
+
+\pub
+{\KS, Manan Mittal, Diego A. Cuji,
+Ryan M. Corey, and Andrew C. Singer}
+{Performance Weighted Mixtures of
+Latent Adaptive Filters}
+{Journal of the Acoustical Society
+of America, 159(4), A270, 2026 (meeting abstract).}
+
+\pub
+{\KS, Manan Mittal, Ryan M. Corey,
+and Andrew C. Singer}
+{An Empirical Comparison of Latent
+Adaptive Filters for Acoustic System
+Identification and Tracking}
+{Journal of the Acoustical Society
+of America, 158(4), A452, 2025 (meeting abstract).
+\doi{10.1121/10.0041491}.
+Best Student Presentation Award.}
+
+\pub
+{\KS, Manan Mittal, Yongjie Zhuang,
+Ryan M. Corey, and Andrew C. Singer}
+{Performance-Weighted Blended FxLMS
+for Changing Secondary Paths}
+{Journal of the Acoustical Society
+of America, 157(4), A333, 2025 (meeting abstract).
+\doi{10.1121/10.0038258}.}
+
+\pub
+{\KS, Jae Won Choi, Manan Mittal,
+Ryan M. Corey, and Andrew C. Singer}
+{Tracking Array Deformations Using
+Segmented Least Squares}
+{Journal of the Acoustical Society
+of America, meeting abstract, 2023.
+\doi{10.1121/10.0018253}.}
+
+\pub
+{\KS, Manan Mittal, Ryan M. Corey,
+and Andrew C. Singer}
+{Manifold Learning for Dynamic
+Array Geometries}
+{Journal of the Acoustical Society
+of America, meeting abstract, 2022.
+\doi{10.1121/10.0015835}.}
+
+\pub
+{\KS, Ryan M. Corey, Sri Vuppala,
+and Andrew C. Singer}
+{Utilizing Laser Distance Sensors
+for Audio Recovery and Acoustic
+Source Localization}
+{Journal of the Acoustical Society
+of America, 149(4), A43, 2021 (meeting abstract).
+\doi{10.1121/10.0004468}.}
+
+\Needspace{5\baselineskip}
+\subsection*{\normalsize Co-Authored Meeting Abstracts and Demonstrations}
+
+{\small
+\begin{itemize}
+\item M. Mittal, \textbf{K. Sarkar}, R. M. Corey, A. C. Singer.
+\emph{Causal Adaptive Time-Frequency Analysis via Bayesian
+Universal Switching and Time-Domain Aliasing}.
+JASA 159(4), A188, 2026.
+\item R. Fernando, R. Rameshbabu, \textbf{K. Sarkar}, M. Mittal,
+A. C. Singer, R. M. Corey. \emph{Neural Time Manipulation}.
+JASA 158(4), A287, 2025. \doi{10.1121/10.0040908}.
+\item A. Lu, E. Moore, \textbf{K. Sarkar}, M. Mittal, R. M. Corey,
+A. C. Singer, P. Smaragdis.
+\emph{Acoustic Experiments with 3D Printed Heads}.
+IEEE WASPAA, 2023 (demonstration).
+\item X. Yue, A. Nallanthighall, M. Mittal, A. Lu, \textbf{K. Sarkar},
+R. M. Corey, P. Smaragdis, A. C. Singer.
+\emph{3D-Printed Acoustic Head Simulators that Talk and Move}.
+JASA 153(3), A38, 2023. \doi{10.1121/10.0018071}.
+\item M. Mittal, \textbf{K. Sarkar}, A. Lu, R. M. Corey, A. C. Singer.
+\emph{Source Separation Using Bandlimited External
+Microphones and a Microphone Array}.
+JASA 153(3), A52, 2023. \doi{10.1121/10.0018131}.
+\item A. Lu, M. Mittal, \textbf{K. Sarkar}, R. M. Corey, P. Smaragdis,
+A. C. Singer. \emph{Bandwidth Extension with Air and
+Body-Conduction Microphones for Speech Enhancement}.
+JASA 153(3), A51, 2023. \doi{10.1121/10.0018129}.
+\item A. Nallanthighall, A. Lu, \textbf{K. Sarkar}, M. Mittal, A. C. Singer.
+\emph{Mechanized Acoustic Panels for Variable Reverb Control}.
+JASA 153(3), A220, 2023.
+\item M. Mittal, \textbf{K. Sarkar}, R. M. Corey, A. C. Singer.
+\emph{Group Conversation Enhancement Using Distributed
+Microphone Arrays with Adaptive Binauralization}.
+JASA, 2022. \doi{10.1121/10.0015831}.
+\item A. Lu, E. Moore, A. Nallanthighall, M. S. Sidhu, \textbf{K. Sarkar},
+M. Mittal, R. M. Corey, P. Smaragdis, A. C. Singer.
+\emph{Mechatronic Acoustic Research System for Generating
+Real Large-Scale Dynamic Datasets}.
+JASA, 2022. \doi{10.1121/10.0015511}.
+\item E. Moore, A. Lu, G. Zhai, M. Mittal, \textbf{K. Sarkar},
+R. M. Corey, P. Smaragdis, A. C. Singer.
+\emph{Networked Robots for Remote Dynamic Acoustic Experiments}.
+IWAENC, 2022 (demonstration).
+\end{itemize}
+}
+
+%===========================================
+% THESIS
+%===========================================
+
+\section*{Theses}
+
+\begin{samepage}
+
+\noindent\KS.
+\emph{Data-Driven Microphone-Array
+Shape Identification in
+Reverberant Environments}.
+M.S. thesis,
+University of Illinois Urbana-Champaign,
+2023.
+\href{https://www.ideals.illinois.edu/items/129355}
+{Thesis repository}.
+
+\par
+\end{samepage}
+
+\vspace{3pt}
+\begin{samepage}
+
+\noindent\KS.
+\emph{Audio Recovery and Acoustic Source
+Localization through Laser Distance Sensors}.
+B.S. thesis,
+University of Illinois Urbana-Champaign,
+2021.
+\href{https://www.ideals.illinois.edu/items/118107}
+{Thesis repository}.
+
+\par
+\end{samepage}
+
+%===========================================
+% PRESENTATIONS
+%===========================================
+
+\section*{Conference Presentations}
+
+\begin{itemize}
+
+\item
+\emph{How Convex-Combination Decoder
+Training Shapes Latent Adaptive
+Filter Dynamics}.
+IEEE Workshop on Machine Learning
+for Signal Processing,
+September 2026 (poster).
+
+\item
+\emph{An Empirical Comparison of
+Latent Adaptive Filters for
+Acoustic System Identification
+and Tracking}.
+Acoustical Society of America Meeting,
+December 2025 (presentation;
+Best Student Presentation Award).
+
+\item
+\emph{Performance-Weighted Blended
+FxLMS for Changing Secondary Paths}.
+Acoustical Society of America Meeting,
+May 2025 (presentation).
+
+\end{itemize}
+
+%===========================================
+% PRESS
+%===========================================
+
+\Needspace{6\baselineskip}
+\section*{Press and Media}
+
+\begin{itemize}
+
+\item
+\href{https://news.stonybrook.edu/university/stony-brook-southampton-hosts-third-ocean-acoustics-summer-in-school-oasis-bootcamp/}
+{\emph{Stony Brook Southampton Hosts Third Ocean Acoustics
+Summer in School (OASiS) Bootcamp}}.
+Stony Brook University News, September 2026
+(quoted as bootcamp participant and teaching assistant).
+
+\item
+\href{https://grainger.illinois.edu/news/stories/talking-heads}
+{\emph{A New Frontier in How We Hear}}.
+Grainger College of Engineering News, University of Illinois,
+March 2024 (interviewed on Augmented Listening Laboratory research).
+
+\item
+\href{https://acoustics.org/outstanding-student-authors/}
+{\emph{Outstanding Student Authors}}.
+Acoustical Society of America, Acoustics.org, July 2023
+(POMA Student Paper Competition winner featured).
+
+\item
+\href{https://ece.uic.edu/news-stories/when-the-cellphone-on-the-table-is-a-welcome-sight}
+{\emph{When Cellphones on the Table Are Welcome}}.
+UIC Electrical and Computer Engineering News, November 2023
+(coverage of IWAENC 2022 group-conversation enhancement paper).
+
+\item
+\href{https://mcb.illinois.edu/news/2021-12-15/mcb-undergraduates-explore-health-care-innovation}
+{\emph{MCB Undergraduates Explore Health Care Innovation}}.
+Mayo Clinic \& Illinois Alliance, School of Molecular and Cellular
+Biology News, December 2021 (featured for SBIR/STTR health care
+innovation proposal course).
+
+\end{itemize}
+
+%===========================================
+% COURSEWORK
+%===========================================
+
+\section*{Selected Advanced Coursework}
+
+\textbf{Control and optimization:}
+Nonlinear and Adaptive Control;
+Geometric Control Theory;
+Control System Theory and Design;
+Optimization by Vector Space Methods.
+
+\textbf{Learning and inference:}
+Machine Learning for Signal Processing
+(CS 598);
+Computational Inference;
+Statistical Inference;
+Random Processes;
+Representation of Information.
+
+\textbf{Mathematics and signal processing:}
+Partial Differential Equations;
+Vector Space Signal Processing;
+Digital Signal Processing II.
+
+%===========================================
+% TECHNICAL SKILLS
+%===========================================
+
+\section*{Technical Skills}
+
+\textbf{Programming:}
+Python, MATLAB, C, C++,
+Assembly (x86), SystemVerilog,
+JavaScript.
+
+\textbf{Scientific computing and ML:}
+PyTorch, SciPy.
+
+\textbf{Research methods:}
+Online estimation,
+adaptive filtering,
+nonlinear representation learning,
+acoustic system identification,
+array signal processing,
+numerical simulation.
+
+%===========================================
+% REFERENCES
+%===========================================
+
+\section*{Academic References}
+
+\begin{minipage}[t]{0.49\linewidth}
+
+\textbf{Andrew C. Singer}
+--- Ph.D. Advisor\\
+Stony Brook University
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+
+\textbf{Ryan M. Corey}
+--- Ph.D. Advisor\\
+University of Illinois Chicago
+
+\end{minipage}
+
+\end{document}

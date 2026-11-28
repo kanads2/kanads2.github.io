@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kanad Sarkar</title>
 <meta name="description" content="Kanad Sarkar, Ph.D. candidate in Electrical Engineering at UIUC. Adaptive filtering, online estimation and control with learned nonlinear representations.">
+<meta property="og:title" content="Kanad Sarkar">
+<meta property="og:description" content="Adaptive filtering, online estimation and control with learned nonlinear representations. Ph.D. candidate, UIUC.">
+<meta property="og:url" content="https://kanads2.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="https://kanads2.github.io/photo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2313294b'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3EKS%3C/text%3E%3C/svg%3E">
 <style>
   :root { --ink:#1d1d1f; --muted:#5f6368; --accent:#13294b; --link:#1f5fa8; --rule:#e3e3e3; --bg:#fff; }
   * { box-sizing:border-box; }
@@ -16,14 +22,22 @@
   nav a { color:var(--muted); } nav a.brand { color:var(--accent); font-weight:700; margin-right:auto; }
   main { max-width:860px; margin:0 auto; padding:2rem 1.25rem 4rem; }
   header.hero { display:grid; grid-template-columns:180px 1fr; gap:2rem; align-items:start; margin-bottom:2rem; }
-  .photo { width:180px; height:180px; border-radius:6px; background:#eef1f5 center/cover no-repeat;
+  .photo { width:180px; height:180px; object-fit:cover; border-radius:6px; background:#eef1f5 center/cover no-repeat;
            display:flex; align-items:center; justify-content:center; color:var(--muted); font:.8rem system-ui, sans-serif; }
   h1 { font-size:2.1rem; margin:0 0 .2rem; color:var(--accent); line-height:1.2; }
   .role { color:var(--muted); margin:0 0 .8rem; }
+  .tagline { font-size:1.08rem; margin:0 0 .7rem; }
+  .chips { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .9rem; }
+  .chips span { font:600 .78rem system-ui, sans-serif; color:var(--accent); background:#eef3fa; padding:.2rem .6rem; border-radius:999px; }
+  .highlights { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:.8rem; margin:1.6rem 0 0; padding:0; list-style:none; }
+  .highlights li { border:1px solid var(--rule); border-radius:6px; padding:.75rem .9rem; font-size:.92rem; line-height:1.4; }
+  .highlights b { display:block; color:var(--accent); font:700 .95rem system-ui, sans-serif; margin-bottom:.2rem; }
   .links { font:500 .9rem system-ui, sans-serif; display:flex; gap:1rem; flex-wrap:wrap; }
   h2 { font-size:1.35rem; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:.3rem; margin:2.5rem 0 1rem; }
   h3 { font-size:1.05rem; margin:1.4rem 0 .3rem; }
-  .news li { margin-bottom:.35rem; } .news .d { font:600 .85rem system-ui, sans-serif; color:var(--muted); display:inline-block; width:6.5rem; }
+  .news { list-style:none; padding:0; } .news li { display:grid; grid-template-columns:6.5rem minmax(0,1fr); gap:.5rem; margin-bottom:.45rem; }
+  .news .d { font:600 .85rem/1.9 system-ui, sans-serif; color:var(--muted); }
+  @media (max-width:640px) { .news li { grid-template-columns:1fr; gap:0; } }
   ol.pubs { padding-left:1.4rem; } ol.pubs li { margin-bottom:.8rem; }
   .ttl { font-weight:600; } .me { text-decoration:underline; text-underline-offset:2px; }
   .venue { font-style:italic; } .tag { font:600 .72rem system-ui, sans-serif; background:#eef3fa; color:var(--accent);
@@ -39,17 +53,18 @@
 <body>
 <nav><div>
   <a class="brand" href="#">Kanad Sarkar</a>
-  <a href="#research">Research</a><a href="#publications">Publications</a>
-  <a href="#press">News</a><a href="#teaching">Teaching</a><a href="cv.pdf">CV</a>
+  <a href="#press">In the News</a><a href="#research">Research</a><a href="#publications">Publications</a>
+  <a href="#teaching">Teaching</a><a href="cv.pdf">CV</a>
 </div></nav>
 
 <main>
 <header class="hero">
-  <!-- Replace with: <div class="photo" style="background-image:url('photo.jpg')"></div> -->
-  <div class="photo" style="font:700 3rem Georgia,serif;color:#13294b">KS</div>
+  <img class="photo" src="photo.jpg" alt="Kanad Sarkar" width="180" height="180">
   <div>
     <h1>Kanad Sarkar</h1>
     <p class="role">Ph.D. Candidate, Electrical and Computer Engineering<br>University of Illinois Urbana-Champaign</p>
+    <p class="tagline">Learning low-dimensional structure so adaptive filters and controllers can track fast-changing systems.</p>
+    <div class="chips"><span>Statistical signal processing</span><span>Adaptive control</span><span>Optimization on learned geometries</span><span>Machine learning</span></div>
     <div class="links">
       <a href="mailto:kanads2@illinois.edu">Email</a>
       <a href="cv.pdf">CV</a>
@@ -62,18 +77,35 @@
 
 <section id="about">
 <p>I study how machine learning can make classical online estimation and control faster and more reliable. My dissertation, <em>Nonlinearly Constrained Adaptive Filtering: Learning, Estimation, and Control</em>, develops adaptive filters whose estimates are constrained to low-dimensional nonlinear representations learned from data. Instead of adapting thousands of filter taps, the filter adapts a handful of latent coordinates on a learned family of systems, which raises questions at the intersection of <strong>statistical signal processing</strong>, <strong>optimization on learned geometries</strong>, and <strong>adaptive control</strong>.</p>
-<p>I am advised by <a href="https://www.stonybrook.edu/">Andrew C. Singer</a> (Stony Brook) and <a href="https://www.uic.edu/">Ryan M. Corey</a> (UIC), and I expect to complete my Ph.D. in 2027. My work is applied to acoustic sensing and active noise control, where systems change quickly and full-dimensional estimators adapt too slowly.</p>
+<p>I am advised by Andrew C. Singer (Stony Brook) and Ryan M. Corey (UIC), and I expect to complete my Ph.D. in 2027. My work is applied to acoustic sensing and active noise control, where systems change quickly and full-dimensional estimators adapt too slowly.</p>
 <p><strong>I am looking for research positions starting in 2027.</strong></p>
+<ul class="highlights">
+  <li><b>&minus;20 dB vs. &minus;4 dB</b>Secondary-path misalignment after an abrupt change: latent EKF vs. full-dimensional Kalman filter.</li>
+  <li><b>Best Student Presentation</b>Acoustical Society of America, Dec 2025, for work on latent adaptive filters.</li>
+  <li><b>Best POMA Paper Award</b>ASA student paper competition, 2022, for geometric array inference.</li>
+  <li><b>Reviewer</b>IEEE Transactions on Control Systems Technology; IEEE ICASSP 2027 (10 papers).</li>
+</ul>
 </section>
 
 <section>
-<h2>News</h2>
+<h2>Recent Updates</h2>
 <ul class="news">
-  <li><span class="d">Sep 2026</span>Presented our convex-combination decoder training paper at IEEE MLSP 2026.</li>
-  <li><span class="d">Apr 2026</span>Passed my doctoral preliminary examination.</li>
-  <li><span class="d">Dec 2025</span>Received the Best Student Presentation Award at the Acoustical Society of America meeting.</li>
-  <li><span class="d">Fall 2025</span>Guest lecture on adaptive filtering and machine learning, ECE 516, University of Illinois Chicago.</li>
-  <li><span class="d">Jun 2025</span>Presented Latent FxLMS at Forum Acusticum / EuroNoise 2025.</li>
+  <li><span class="d">Sep 2026</span><span class="t">Presented our convex-combination decoder training paper at IEEE MLSP 2026.</span></li>
+  <li><span class="d">Apr 2026</span><span class="t">Passed my doctoral preliminary examination.</span></li>
+  <li><span class="d">Dec 2025</span><span class="t">Received the Best Student Presentation Award at the Acoustical Society of America meeting.</span></li>
+  <li><span class="d">Fall 2025</span><span class="t">Guest lecture on adaptive filtering and machine learning, ECE 516, University of Illinois Chicago.</span></li>
+  <li><span class="d">Jun 2025</span><span class="t">Presented Latent FxLMS at Forum Acusticum / EuroNoise 2025.</span></li>
+</ul>
+</section>
+
+<section id="press">
+<h2>In the News</h2>
+<ul class="news">
+  <li><span class="d">Sep 2026</span><span class="t"><a href="https://news.stonybrook.edu/university/stony-brook-southampton-hosts-third-ocean-acoustics-summer-in-school-oasis-bootcamp/">Stony Brook Southampton hosts third Ocean Acoustics Summer in School (OASiS) bootcamp</a>. Stony Brook News.</span></li>
+  <li><span class="d">Mar 2024</span><span class="t"><a href="https://grainger.illinois.edu/news/stories/talking-heads">A new frontier in how we hear</a>. Grainger Engineering News, on the Augmented Listening Lab.</span></li>
+  <li><span class="d">Nov 2023</span><span class="t"><a href="https://ece.uic.edu/news-stories/when-the-cellphone-on-the-table-is-a-welcome-sight">When cellphones on the table are welcome</a>. UIC ECE News, on our IWAENC 2022 paper.</span></li>
+  <li><span class="d">Jul 2023</span><span class="t"><a href="https://acoustics.org/outstanding-student-authors/">Outstanding student authors</a>. Acoustics.org (ASA), featuring my POMA Student Paper Competition winning paper.</span></li>
+  <li><span class="d">Dec 2021</span><span class="t"><a href="https://mcb.illinois.edu/news/2021-12-15/mcb-undergraduates-explore-health-care-innovation">MCB undergraduates explore health care innovation</a>. Illinois MCB, Mayo Clinic &amp; Illinois Alliance.</span></li>
 </ul>
 </section>
 
@@ -169,17 +201,6 @@
   <li>An Empirical Comparison of Latent Adaptive Filters for Acoustic System Identification and Tracking. ASA Meeting, Dec 2025.<span class="tag award">Best Student Presentation</span></li>
   <li>Performance-Weighted Blended FxLMS for Changing Secondary Paths. ASA Meeting, May 2025.</li>
   <li>How Convex-Combination Decoder Training Shapes Latent Adaptive Filter Dynamics. IEEE MLSP, Sep 2026 (poster).</li>
-</ul>
-</section>
-
-<section id="press">
-<h2>In the News</h2>
-<ul class="news">
-  <li><span class="d">Sep 2026</span><a href="https://news.stonybrook.edu/university/stony-brook-southampton-hosts-third-ocean-acoustics-summer-in-school-oasis-bootcamp/">Stony Brook Southampton hosts third Ocean Acoustics Summer in School (OASiS) bootcamp</a>. Stony Brook News.</li>
-  <li><span class="d">Mar 2024</span><a href="https://grainger.illinois.edu/news/stories/talking-heads">A new frontier in how we hear</a>. Grainger Engineering News, on the Augmented Listening Lab.</li>
-  <li><span class="d">Nov 2023</span><a href="https://ece.uic.edu/news-stories/when-the-cellphone-on-the-table-is-a-welcome-sight">When cellphones on the table are welcome</a>. UIC ECE News, on our IWAENC 2022 paper.</li>
-  <li><span class="d">Jul 2023</span><a href="https://acoustics.org/outstanding-student-authors/">Outstanding student authors</a>. Acoustics.org (ASA), featuring my POMA Student Paper Competition winning paper.</li>
-  <li><span class="d">Dec 2021</span><a href="https://mcb.illinois.edu/news/2021-12-15/mcb-undergraduates-explore-health-care-innovation">MCB undergraduates explore health care innovation</a>. Illinois MCB, Mayo Clinic &amp; Illinois Alliance.</li>
 </ul>
 </section>
 
