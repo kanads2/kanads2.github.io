@@ -132,7 +132,10 @@
 <div class="theme">
 <h3>Optimization and geometry of nonlinear adaptation</h3>
 <p>Adapting through a nonlinear decoder changes the geometry of the update. I derived a normalized latent-LMS step using a Gauss&ndash;Newton approximation, and I study how the decoder's parameterization shapes adaptation dynamics. A recent paper (MLSP 2026) shows how the training objective of the representation itself (reconstruction, mixup, or simplicial/convex-combination regularization) shapes convergence speed versus steady-state error.</p>
-<!-- FIGURE: convergence speed vs. steady-state error across training objectives (from the MLSP 2026 paper) -->
+<figure class="fig" style="max-width:640px">
+<img src="figs/mlsp_abrupt_ekf.png" alt="Squared weight error over time for a Kalman filter and latent EKF filters with mixup, simplicial, and standard autoencoder decoders, with an abrupt system change at 2 seconds." width="1400" height="882" loading="lazy" style="width:100%;height:auto;display:block">
+<figcaption>Abrupt system identification with the EKF-based latent adaptive filter; the system changes at t = 2 s (shaded: min&ndash;max interval). Mixup-trained decoders recover fastest after the change, while the reconstruction-only (standard) autoencoder settles to lower steady-state error. KF is the full-dimensional Kalman filter. From Fig. 2 of the paper.</figcaption>
+</figure>
 <p class="keypaper"><b>Key paper</b><span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer. How Convex-Combination Decoder Training Shapes Latent Adaptive Filter Dynamics. <span class="venue">IEEE MLSP</span>, 2026.</p>
 </div>
 
@@ -140,21 +143,8 @@
 <h3>Joint estimation and adaptive control</h3>
 <p>In active noise control, the controller depends on a secondary path that can change abruptly. I extended auxiliary-noise-free simultaneous path modeling and control to learned representations of both acoustic paths, and I characterize where controller tracking breaks down under source and sensor motion.</p>
 <figure class="fig">
-<svg viewBox="0 0 760 150" role="img" aria-label="Secondary-path misalignment after an abrupt path change: latent EKF about minus 20 dB, full-dimensional Kalman filter about minus 4 dB.">
-  <g font-family="system-ui,sans-serif" font-size="13" fill="#1d1d1f">
-    <text x="0" y="18" font-weight="700" fill="#13294b">Secondary-path misalignment after an abrupt path change (lower is better)</text>
-    <text x="200" y="58" text-anchor="end">Latent EKF</text>
-    <rect x="210" y="42" width="500" height="24" rx="3" fill="#13294b"/>
-    <text x="700" y="59" text-anchor="end" fill="#fff" font-weight="700">&#8776; &#8722;20 dB</text>
-    <text x="200" y="98" text-anchor="end">Full-dimensional Kalman</text>
-    <rect x="210" y="82" width="100" height="24" rx="3" fill="#9aa5b8"/>
-    <text x="318" y="99" font-weight="700">&#8776; &#8722;4 dB</text>
-    <line x1="210" y1="36" x2="210" y2="114" stroke="#5f6368"/>
-    <text x="210" y="132" text-anchor="middle" fill="#5f6368" font-size="11">0 dB</text>
-    <text x="710" y="132" text-anchor="middle" fill="#5f6368" font-size="11">&#8722;20 dB</text>
-  </g>
-</svg>
-<figcaption>100 trials at 20 dB SNR. Bar length is misalignment depth in dB; values as reported in the paper.</figcaption>
+<img src="figs/icassp_switch_misalignment.png" alt="Secondary-path misalignment over 30 seconds after an abrupt path switch at 20 dB and 10 dB SNR. Latent EKF settles near minus 20 dB within a few seconds; full-dimensional Kalman settles near minus 4 dB at 20 dB SNR." width="1600" height="498" loading="lazy" style="width:100%;height:auto;display:block">
+<figcaption>Secondary-path misalignment after an abrupt path switch at 20 dB and 10 dB SNR (median over 100 trials, IQR shaded). The latent EKF reaches about &minus;20 dB within seconds, versus about &minus;4 dB for the full-dimensional Kalman filter at 20 dB SNR. From Fig. 1(a,b) of the paper.</figcaption>
 </figure>
 <p class="keypaper"><b>Key paper</b><span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer. Latent Adaptive Filters for Auxiliary-Noise-Free Online Secondary-Path Modeling in Active Noise Control. Submitted to <span class="venue">IEEE ICASSP</span> 2027 <span class="tag">under review</span></p>
 </div>
@@ -162,7 +152,10 @@
 <div class="theme">
 <h3>Earlier work: geometric array inference</h3>
 <p>For my M.S., I showed that relative transfer functions vary locally linearly with microphone-array deformations in reverberant rooms, and used graph-Laplacian semi-supervised learning to infer array shape from partially labeled acoustic measurements.</p>
-<!-- FIGURE: array-deformation / RTF-manifold figure (from the POMA 2022 paper) -->
+<figure class="fig" style="max-width:520px">
+<img src="figs/poma_array_deformation.png" alt="Binaural microphone array deformations parameterized by spacing rho, azimuth theta, and elevation phi relative to a stationary source." width="1000" height="721" loading="lazy" style="width:100%;height:auto;display:block">
+<figcaption>Deformations of a binaural array parameterized by spacing &rho;, azimuth &theta;, and elevation &phi;, with a stationary source. From Fig. 1 of the paper.</figcaption>
+</figure>
 <p class="keypaper"><b>Key paper</b><span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer. Measuring and Exploiting the Locally Linear Mapping between Relative Transfer Functions and Array Deformations. <span class="venue">POMA</span> 50, 2022. <a href="https://doi.org/10.1121/2.0001707">[DOI]</a><a class="tag award" href="https://pubs.aip.org/asa/poma/pages/competition">POMA Student Paper Competition Winner</a></p>
 </div>
 </section>
