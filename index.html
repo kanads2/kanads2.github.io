@@ -46,6 +46,11 @@
   .pubs-sub { font:600 .85rem system-ui, sans-serif; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-top:1.6rem; }
   .theme { border-left:3px solid var(--accent); padding-left:1rem; margin:1.2rem 0; }
   .theme p { margin:.3rem 0; }
+  .fig { margin:.8rem 0 .4rem; border:1px solid var(--rule); border-radius:6px; padding:.8rem; background:#fafbfd; }
+  .fig svg { display:block; width:100%; height:auto; }
+  .fig figcaption { font:.82rem/1.45 system-ui, sans-serif; color:var(--muted); margin-top:.5rem; }
+  .keypaper { font-size:.95rem; margin:.5rem 0 0; }
+  .keypaper b { font:700 .75rem system-ui, sans-serif; color:var(--accent); text-transform:uppercase; letter-spacing:.04em; margin-right:.3rem; }
   footer { color:var(--muted); font:.8rem system-ui, sans-serif; text-align:center; padding:2rem; border-top:1px solid var(--rule); }
   @media (max-width:640px) { header.hero { grid-template-columns:1fr; } .photo { width:140px; height:140px; } }
 </style>
@@ -53,8 +58,8 @@
 <body>
 <nav><div>
   <a class="brand" href="#">Kanad Sarkar</a>
-  <a href="#press">In the News</a><a href="#research">Research</a><a href="#publications">Publications</a>
-  <a href="#teaching">Teaching</a><a href="cv.pdf">CV</a>
+  <a href="#research">Research</a><a href="#publications">Publications</a>
+  <a href="#news">News</a><a href="#teaching">Teaching</a><a href="cv.pdf">CV</a>
 </div></nav>
 
 <main>
@@ -78,33 +83,11 @@
 <section id="about">
 <p>I study how machine learning can make classical online estimation and control faster and more reliable. My dissertation, <em>Learned Nonlinear Constraints on Adaptive Filters</em>, develops adaptive filters whose estimates are constrained to low-dimensional nonlinear representations learned from data. Instead of adapting thousands of filter taps, the filter adapts a handful of latent coordinates on a learned family of systems, which raises questions at the intersection of <strong>statistical signal processing</strong>, <strong>optimization on learned geometries</strong>, and <strong>adaptive control</strong>.</p>
 <p>I am advised by Andrew C. Singer (Stony Brook) and Ryan M. Corey (UIC), and I expect to complete my Ph.D. in 2027. My work is applied to acoustic sensing and active noise control, where systems change quickly and full-dimensional estimators adapt too slowly.</p>
-<p><strong>I am looking for research positions starting in 2027.</strong></p>
+<p><strong>I am seeking postdoctoral, research assistant professor, and industry research scientist positions, available from summer 2027.</strong></p>
 <ul class="highlights">
   <li><b>Best Student Presentation</b>Acoustical Society of America, Dec 2025, for work on latent adaptive filters.</li>
-  <li><b>Best POMA Paper Award</b>ASA student paper competition, 2022, for geometric array inference.</li>
-  <li><b>Reviewer</b>IEEE Transactions on Control Systems Technology; IEEE ICASSP 2027 (10 papers).</li>
-</ul>
-</section>
-
-<section>
-<h2>Recent Updates</h2>
-<ul class="news">
-  <li><span class="d">Sep 2026</span><span class="t">Presented our convex-combination decoder training paper at IEEE MLSP 2026.</span></li>
-  <li><span class="d">Apr 2026</span><span class="t">Passed my doctoral preliminary examination.</span></li>
-  <li><span class="d">Dec 2025</span><span class="t">Received the Best Student Presentation Award at the Acoustical Society of America meeting.</span></li>
-  <li><span class="d">Fall 2025</span><span class="t">Guest lecture on adaptive filtering and machine learning, ECE 516, University of Illinois Chicago.</span></li>
-  <li><span class="d">Jun 2025</span><span class="t">Presented Latent FxLMS at Forum Acusticum / EuroNoise 2025.</span></li>
-</ul>
-</section>
-
-<section id="press">
-<h2>In the News</h2>
-<ul class="news">
-  <li><span class="d">Sep 2026</span><span class="t"><a href="https://news.stonybrook.edu/university/stony-brook-southampton-hosts-third-ocean-acoustics-summer-in-school-oasis-bootcamp/">Stony Brook Southampton hosts third Ocean Acoustics Summer in School (OASiS) bootcamp</a>. Stony Brook News.</span></li>
-  <li><span class="d">Mar 2024</span><span class="t"><a href="https://grainger.illinois.edu/news/stories/talking-heads">A new frontier in how we hear</a>. Grainger Engineering News, on the Augmented Listening Lab.</span></li>
-  <li><span class="d">Nov 2023</span><span class="t"><a href="https://ece.uic.edu/news-stories/when-the-cellphone-on-the-table-is-a-welcome-sight">When cellphones on the table are welcome</a>. UIC ECE News, on our IWAENC 2022 paper.</span></li>
-  <li><span class="d">Jul 2023</span><span class="t"><a href="https://acoustics.org/outstanding-student-authors/">Outstanding student authors</a>. Acoustics.org (ASA), featuring my POMA Student Paper Competition winning paper.</span></li>
-  <li><span class="d">Dec 2021</span><span class="t"><a href="https://mcb.illinois.edu/news/2021-12-15/mcb-undergraduates-explore-health-care-innovation">MCB undergraduates explore health care innovation</a>. Illinois MCB, Mayo Clinic &amp; Illinois Alliance.</span></li>
+  <li><b>POMA Student Paper Competition Winner</b>183rd ASA Meeting, Dec 2022 (Signal Processing), for geometric array inference.</li>
+  <li><b>Dissertation Travel Grant</b>Graduate College, University of Illinois Urbana-Champaign, 2025.</li>
 </ul>
 </section>
 
@@ -114,21 +97,73 @@
 <div class="theme">
 <h3>Learning-constrained online estimation</h3>
 <p>High-dimensional filters such as room impulse responses are slow to adapt from scratch. I train neural decoders that map a low-dimensional latent space onto a learned family of plausible filters, then run LMS, extended Kalman filtering, or filtered-x LMS directly in the latent coordinates. On simulated and measured acoustic systems this gives much faster transient convergence and tracking.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 210" role="img" aria-label="Latent FxLMS schematic: a 32-dimensional latent vector is decoded into a 512-tap filter; the filtered-x gradient is mapped back through the decoder Jacobian to update the latent vector.">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#13294b"/></marker></defs>
+  <g font-family="system-ui,sans-serif" font-size="13" fill="#1d1d1f">
+    <rect x="10" y="55" width="110" height="70" rx="6" fill="#eef3fa" stroke="#13294b"/>
+    <text x="65" y="85" text-anchor="middle" font-weight="700" fill="#13294b">latent z</text>
+    <text x="65" y="105" text-anchor="middle">z &#8712; &#8477;&#179;&#178;</text>
+    <path d="M120 90H170" stroke="#13294b" stroke-width="2" marker-end="url(#ah)"/>
+    <rect x="172" y="35" width="250" height="110" rx="6" fill="#fff" stroke="#13294b"/>
+    <text x="297" y="58" text-anchor="middle" font-weight="700" fill="#13294b">Neural decoder D(z)</text>
+    <g font-size="11.5" text-anchor="middle">
+      <rect x="184" y="72" width="52" height="56" rx="4" fill="#f3f5f9" stroke="#9aa5b8"/><text x="210" y="96">FC 256</text><text x="210" y="112">+ LN</text>
+      <rect x="244" y="72" width="52" height="56" rx="4" fill="#f3f5f9" stroke="#9aa5b8"/><text x="270" y="104">SiLU</text>
+      <rect x="304" y="72" width="52" height="56" rx="4" fill="#f3f5f9" stroke="#9aa5b8"/><text x="330" y="96">FC</text><text x="330" y="112">Re / Im</text>
+      <rect x="364" y="72" width="48" height="56" rx="4" fill="#f3f5f9" stroke="#9aa5b8"/><text x="388" y="96">inverse</text><text x="388" y="112">rFFT</text>
+    </g>
+    <path d="M422 90H472" stroke="#13294b" stroke-width="2" marker-end="url(#ah)"/>
+    <rect x="474" y="55" width="130" height="70" rx="6" fill="#eef3fa" stroke="#13294b"/>
+    <text x="539" y="80" text-anchor="middle" font-weight="700" fill="#13294b">filter taps w</text>
+    <polyline fill="none" stroke="#1f5fa8" stroke-width="1.5" points="486,105 494,92 500,112 506,97 512,106 518,101 524,104 532,102 544,103 556,102.5 570,103 592,103"/>
+    <path d="M604 90H650" stroke="#13294b" stroke-width="2" marker-end="url(#ah)"/>
+    <text x="700" y="86" text-anchor="middle" font-weight="700" fill="#13294b">FxLMS</text>
+    <text x="700" y="103" text-anchor="middle">controller</text>
+    <path d="M700 112V180H65V128" fill="none" stroke="#8a5300" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+    <text x="382" y="172" text-anchor="middle" fill="#8a5300">latent update: z &#8592; z &#8722; &#956;<tspan baseline-shift="sub" font-size="9">z</tspan> J<tspan baseline-shift="sub" font-size="9">D</tspan>(z)<tspan baseline-shift="super" font-size="9">&#8868;</tspan> &#8711;<tspan baseline-shift="sub" font-size="9">w</tspan>  (filtered-x gradient)</text>
+  </g>
+</svg>
+<figcaption>Latent FxLMS. The controller adapts 32 latent coordinates instead of 512 filter taps; the decoder (two fully connected layers, layer norm, SiLU, inverse real FFT) maps them to a filter, and the filtered-x gradient is pulled back through the decoder Jacobian. Redrawn from Fig. 1 and 3 of the paper.</figcaption>
+</figure>
+<p class="keypaper"><b>Key paper</b><span class="me">K. Sarkar</span> et al. Latent FxLMS: Accelerating Active Noise Control with Neural Adaptive Filters. <span class="venue">Forum Acusticum / EuroNoise</span>, 2025. <a href="https://arxiv.org/abs/2507.03854">[arXiv]</a> <a href="https://dael.euracoustics.org/confs/fa2025/data/articles/000565.pdf">[PDF]</a></p>
 </div>
 
 <div class="theme">
 <h3>Optimization and geometry of nonlinear adaptation</h3>
-<p>Adapting through a nonlinear decoder changes the geometry of the update. I derived a normalized latent-LMS step using a Gauss–Newton approximation, and I study how the decoder's parameterization shapes adaptation dynamics. A recent paper (MLSP 2026) shows how the training objective of the representation itself (reconstruction, mixup, or simplicial/convex-combination regularization) shapes convergence speed versus steady-state error.</p>
+<p>Adapting through a nonlinear decoder changes the geometry of the update. I derived a normalized latent-LMS step using a Gauss&ndash;Newton approximation, and I study how the decoder's parameterization shapes adaptation dynamics. A recent paper (MLSP 2026) shows how the training objective of the representation itself (reconstruction, mixup, or simplicial/convex-combination regularization) shapes convergence speed versus steady-state error.</p>
+<!-- FIGURE: convergence speed vs. steady-state error across training objectives (from the MLSP 2026 paper) -->
+<p class="keypaper"><b>Key paper</b><span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer. How Convex-Combination Decoder Training Shapes Latent Adaptive Filter Dynamics. <span class="venue">IEEE MLSP</span>, 2026.</p>
 </div>
 
 <div class="theme">
 <h3>Joint estimation and adaptive control</h3>
-<p>In active noise control, the controller depends on a secondary path that can change abruptly. I extended auxiliary-noise-free simultaneous path modeling and control to learned representations of both acoustic paths. In 100-trial experiments at 20&nbsp;dB SNR, the latent EKF reached about &minus;20&nbsp;dB secondary-path misalignment after an abrupt change, versus &minus;4&nbsp;dB for a full-dimensional Kalman filter. I also characterize where controller tracking breaks down under source and sensor motion.</p>
+<p>In active noise control, the controller depends on a secondary path that can change abruptly. I extended auxiliary-noise-free simultaneous path modeling and control to learned representations of both acoustic paths, and I characterize where controller tracking breaks down under source and sensor motion.</p>
+<figure class="fig">
+<svg viewBox="0 0 760 150" role="img" aria-label="Secondary-path misalignment after an abrupt path change: latent EKF about minus 20 dB, full-dimensional Kalman filter about minus 4 dB.">
+  <g font-family="system-ui,sans-serif" font-size="13" fill="#1d1d1f">
+    <text x="0" y="18" font-weight="700" fill="#13294b">Secondary-path misalignment after an abrupt path change (lower is better)</text>
+    <text x="200" y="58" text-anchor="end">Latent EKF</text>
+    <rect x="210" y="42" width="500" height="24" rx="3" fill="#13294b"/>
+    <text x="700" y="59" text-anchor="end" fill="#fff" font-weight="700">&#8776; &#8722;20 dB</text>
+    <text x="200" y="98" text-anchor="end">Full-dimensional Kalman</text>
+    <rect x="210" y="82" width="100" height="24" rx="3" fill="#9aa5b8"/>
+    <text x="318" y="99" font-weight="700">&#8776; &#8722;4 dB</text>
+    <line x1="210" y1="36" x2="210" y2="114" stroke="#5f6368"/>
+    <text x="210" y="132" text-anchor="middle" fill="#5f6368" font-size="11">0 dB</text>
+    <text x="710" y="132" text-anchor="middle" fill="#5f6368" font-size="11">&#8722;20 dB</text>
+  </g>
+</svg>
+<figcaption>100 trials at 20 dB SNR. Bar length is misalignment depth in dB; values as reported in the paper.</figcaption>
+</figure>
+<p class="keypaper"><b>Key paper</b><span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer. Latent Adaptive Filters for Auxiliary-Noise-Free Online Secondary-Path Modeling in Active Noise Control. Submitted to <span class="venue">IEEE ICASSP</span> 2027 <span class="tag">under review</span></p>
 </div>
 
 <div class="theme">
 <h3>Earlier work: geometric array inference</h3>
-<p>For my M.S., I showed that relative transfer functions vary locally linearly with microphone-array deformations in reverberant rooms, and used graph-Laplacian semi-supervised learning to infer array shape from partially labeled acoustic measurements (Best POMA Paper Award, 2022).</p>
+<p>For my M.S., I showed that relative transfer functions vary locally linearly with microphone-array deformations in reverberant rooms, and used graph-Laplacian semi-supervised learning to infer array shape from partially labeled acoustic measurements.</p>
+<!-- FIGURE: array-deformation / RTF-manifold figure (from the POMA 2022 paper) -->
+<p class="keypaper"><b>Key paper</b><span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer. Measuring and Exploiting the Locally Linear Mapping between Relative Transfer Functions and Array Deformations. <span class="venue">POMA</span> 50, 2022. <a href="https://doi.org/10.1121/2.0001707">[DOI]</a><a class="tag award" href="https://pubs.aip.org/asa/poma/pages/competition">POMA Student Paper Competition Winner</a></p>
 </div>
 </section>
 
@@ -139,13 +174,12 @@
 <div class="pubs-sub">Peer-reviewed conference papers</div>
 <ol class="pubs">
   <li><span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer. <span class="ttl">How Convex-Combination Decoder Training Shapes Latent Adaptive Filter Dynamics.</span> <span class="venue">IEEE MLSP</span>, 2026.</li>
-  <li><span class="me">K. Sarkar</span>, A. Lu, M. Mittal, Y. Zhuang, R. M. Corey, A. C. Singer. <span class="ttl">Latent FxLMS: Accelerating Active Noise Control with Neural Adaptive Filters.</span> <span class="venue">Forum Acusticum / EuroNoise</span>, 2025. <a href="https://arxiv.org/abs/2507.03854">[arXiv]</a></li>
+  <li><span class="me">K. Sarkar</span>, A. Lu, M. Mittal, Y. Zhuang, R. M. Corey, A. C. Singer. <span class="ttl">Latent FxLMS: Accelerating Active Noise Control with Neural Adaptive Filters.</span> <span class="venue">Forum Acusticum / EuroNoise</span>, 2025. <a href="https://arxiv.org/abs/2507.03854">[arXiv]</a> <a href="https://dael.euracoustics.org/confs/fa2025/data/articles/000565.pdf">[PDF]</a></li>
   <li>R. M. Corey, M. Mittal, <span class="me">K. Sarkar</span>, A. C. Singer. <span class="ttl">Cooperative Speech Separation With a Microphone Array and Asynchronous Wearable Devices.</span> <span class="venue">INTERSPEECH</span>, 2022. <a href="https://doi.org/10.21437/Interspeech.2022-11025">[DOI]</a></li>
   <li>R. M. Corey, M. Mittal, <span class="me">K. Sarkar</span>, A. C. Singer. <span class="ttl">Adaptive Crosstalk Cancellation and Spatialization for Dynamic Group Conversation Enhancement Using Mobile and Wearable Devices.</span> <span class="venue">IWAENC</span>, 2022. <a href="https://doi.org/10.1109/IWAENC53105.2022.9914773">[DOI]</a></li>
   <li>A. Lu, E. Moore, A. Nallanthighall, <span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, P. Smaragdis, A. C. Singer. <span class="ttl">Mechatronic Generation of Datasets for Acoustics Research.</span> <span class="venue">IWAENC</span>, 2022. <a href="https://doi.org/10.1109/IWAENC53105.2022.9914771">[DOI]</a> <a href="https://arxiv.org/abs/2310.00587">[arXiv]</a></li>
   <li><span class="me">K. Sarkar</span>, R. M. Corey, A. C. Singer. <span class="ttl">Utilizing Time-of-Flight LIDARs for Spatial Audio Processing.</span> <span class="venue">Asilomar Conference on Signals, Systems, and Computers</span>, 2021. <a href="https://doi.org/10.1109/IEEECONF53345.2021.9723358">[DOI]</a></li>
 </ol>
-
 <div class="pubs-sub">Under review</div>
 <ol class="pubs" start="7">
   <li><span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer. <span class="ttl">Latent Adaptive Filters for Auxiliary-Noise-Free Online Secondary-Path Modeling in Active Noise Control.</span> Submitted to <span class="venue">IEEE ICASSP</span> 2027.</li>
@@ -159,47 +193,70 @@
   <li>A. Lu, <span class="me">K. Sarkar</span>, Y. Zhuang, L. Lin, R. M. Corey, A. C. Singer. <span class="ttl">Accelerating Audio Research with Robotic Dummy Heads.</span> 2025. <a href="https://arxiv.org/abs/2505.04548">[arXiv]</a></li>
 </ol>
 
-<div class="pubs-sub">Proceedings of Meetings on Acoustics and JASA abstracts</div>
+<div class="pubs-sub">Proceedings of Meetings on Acoustics</div>
 <ol class="pubs" start="12">
   <li>R. Fernando, R. Rameshbabu, <span class="me">K. Sarkar</span>, M. Mittal, A. C. Singer, R. M. Corey. <span class="ttl">Room Impulse Response Interpolation Using a Time-Warping Neural Network.</span> <span class="venue">POMA</span> 60, 2025. <a href="https://doi.org/10.1121/2.0002312">[DOI]</a></li>
-  <li>A. Lu, <span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, P. Smaragdis, A. C. Singer. <span class="ttl">Denoising Bandwidth Extension via Fusion of Air and Bone Microphones.</span> <span class="venue">POMA</span> 51, 2025. <a href="https://doi.org/10.1121/2.0002023">[DOI]</a></li>
+  <li>A. Lu, <span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, P. Smaragdis, A. C. Singer. <span class="ttl">Denoising Bandwidth Extension via Fusion of Air and Bone Microphones.</span> <span class="venue">POMA</span> 54, 2024. <a href="https://doi.org/10.1121/2.0002023">[DOI]</a></li>
   <li>M. Mittal, <span class="me">K. Sarkar</span>, A. Lu, R. M. Corey, A. C. Singer. <span class="ttl">Frame-by-Frame Mixture of Beamformers for Source Separation.</span> <span class="venue">POMA</span> 51, 2023. <a href="https://doi.org/10.1121/2.0001781">[DOI]</a></li>
-  <li><span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer. <span class="ttl">Measuring and Exploiting the Locally Linear Mapping between Relative Transfer Functions and Array Deformations.</span> <span class="venue">POMA</span> 50, 2022. <a href="https://doi.org/10.1121/2.0001707">[DOI]</a><a class="tag award" href="https://pubs.aip.org/asa/poma/pages/competition">Best POMA Paper Award</a></li>
-  <li><span class="me">K. Sarkar</span>, R. M. Corey, A. C. Singer. <span class="ttl">Spatial Acoustic Processing with a Laser Distance Sensor Using a Tympan Device.</span> <span class="venue">JASA</span> 150(4), 2021 (abstract). <a href="https://doi.org/10.1121/10.0008245">[DOI]</a></li>
-  <li><span class="me">K. Sarkar</span>, M. Mittal, D. A. Cuji, R. M. Corey, A. C. Singer. <span class="ttl">Performance Weighted Mixtures of Latent Adaptive Filters.</span> <span class="venue">JASA</span> 159(4), 2026 (abstract).</li>
-  <li><span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer. <span class="ttl">An Empirical Comparison of Latent Adaptive Filters for Acoustic System Identification and Tracking.</span> <span class="venue">JASA</span> 158(4), 2025 (abstract). <a href="https://doi.org/10.1121/10.0041491">[DOI]</a><span class="tag award">Best Student Presentation</span></li>
-  <li><span class="me">K. Sarkar</span>, M. Mittal, Y. Zhuang, R. M. Corey, A. C. Singer. <span class="ttl">Performance-Weighted Blended FxLMS for Changing Secondary Paths.</span> <span class="venue">JASA</span> 157(4), 2025 (abstract). <a href="https://doi.org/10.1121/10.0038258">[DOI]</a></li>
-  <li><span class="me">K. Sarkar</span>, J. W. Choi, M. Mittal, R. M. Corey, A. C. Singer. <span class="ttl">Tracking Array Deformations Using Segmented Least Squares.</span> <span class="venue">JASA</span>, 2023 (abstract). <a href="https://doi.org/10.1121/10.0018253">[DOI]</a></li>
-  <li><span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer. <span class="ttl">Manifold Learning for Dynamic Array Geometries.</span> <span class="venue">JASA</span>, 2022 (abstract). <a href="https://doi.org/10.1121/10.0015835">[DOI]</a></li>
-  <li><span class="me">K. Sarkar</span>, R. M. Corey, S. Vuppala, A. C. Singer. <span class="ttl">Utilizing Laser Distance Sensors for Audio Recovery and Acoustic Source Localization.</span> <span class="venue">JASA</span> 149(4), 2021 (abstract). <a href="https://doi.org/10.1121/10.0004468">[DOI]</a></li>
+  <li><span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer. <span class="ttl">Measuring and Exploiting the Locally Linear Mapping between Relative Transfer Functions and Array Deformations.</span> <span class="venue">POMA</span> 50, 2022. <a href="https://doi.org/10.1121/2.0001707">[DOI]</a><a class="tag award" href="https://pubs.aip.org/asa/poma/pages/competition">POMA Student Paper Competition Winner</a></li>
+</ol>
+
+<div class="pubs-sub">First-author JASA meeting abstracts</div>
+<ol class="pubs" start="16">
+  <li><span class="me">K. Sarkar</span>, M. Mittal, D. A. Cuji, R. M. Corey, A. C. Singer. <span class="ttl">Performance Weighted Mixtures of Latent Adaptive Filters.</span> <span class="venue">JASA</span> 159(4), 2026.</li>
+  <li><span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer. <span class="ttl">An Empirical Comparison of Latent Adaptive Filters for Acoustic System Identification and Tracking.</span> <span class="venue">JASA</span> 158(4), 2025. <a href="https://doi.org/10.1121/10.0041491">[DOI]</a><span class="tag award">Best Student Presentation</span></li>
+  <li><span class="me">K. Sarkar</span>, M. Mittal, Y. Zhuang, R. M. Corey, A. C. Singer. <span class="ttl">Performance-Weighted Blended FxLMS for Changing Secondary Paths.</span> <span class="venue">JASA</span> 157(4), 2025. <a href="https://doi.org/10.1121/10.0038258">[DOI]</a></li>
+  <li><span class="me">K. Sarkar</span>, J. W. Choi, M. Mittal, R. M. Corey, A. C. Singer. <span class="ttl">Tracking Array Deformations Using Segmented Least Squares.</span> <span class="venue">JASA</span> 153(3), 2023. <a href="https://doi.org/10.1121/10.0018253">[DOI]</a></li>
+  <li><span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer. <span class="ttl">Manifold Learning for Dynamic Array Geometries.</span> <span class="venue">JASA</span> 152(4), 2022. <a href="https://doi.org/10.1121/10.0015835">[DOI]</a></li>
+  <li><span class="me">K. Sarkar</span>, R. M. Corey, A. C. Singer. <span class="ttl">Spatial Acoustic Processing with a Laser Distance Sensor Using a Tympan Device.</span> <span class="venue">JASA</span> 150(4), 2021. <a href="https://doi.org/10.1121/10.0008245">[DOI]</a></li>
+  <li><span class="me">K. Sarkar</span>, R. M. Corey, S. Vuppala, A. C. Singer. <span class="ttl">Utilizing Laser Distance Sensors for Audio Recovery and Acoustic Source Localization.</span> <span class="venue">JASA</span> 149(4), 2021. <a href="https://doi.org/10.1121/10.0004468">[DOI]</a></li>
 </ol>
 
 <details style="margin:.5rem 0 1rem"><summary style="cursor:pointer;font:600 .85rem system-ui,sans-serif;color:var(--muted)">Co-authored meeting abstracts and demonstrations (10)</summary>
 <ul style="font-size:.95rem">
   <li>M. Mittal, <span class="me">K. Sarkar</span>, R. M. Corey, A. C. Singer. Causal Adaptive Time-Frequency Analysis via Bayesian Universal Switching and Time-Domain Aliasing. <span class="venue">JASA</span> 159(4), 2026.</li>
   <li>R. Fernando, R. Rameshbabu, <span class="me">K. Sarkar</span>, M. Mittal, A. C. Singer, R. M. Corey. Neural Time Manipulation. <span class="venue">JASA</span> 158(4), 2025. <a href="https://doi.org/10.1121/10.0040908">[DOI]</a></li>
-  <li>E. Moore, A. Lu, G. Zhai, M. Mittal, <span class="me">K. Sarkar</span>, R. M. Corey, P. Smaragdis, A. C. Singer. Networked Robots for Remote Dynamic Acoustic Experiments. <span class="venue">IWAENC</span>, 2022 (demonstration).</li>
-  <li>A. Lu, E. Moore, <span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer, P. Smaragdis. Acoustic Experiments with 3D Printed Heads. <span class="venue">IEEE WASPAA</span>, 2023 (demonstration).</li>
+  <li>A. Lu, E. Moore, <span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, A. C. Singer, P. Smaragdis. Acoustic Experiments with 3D Printed Heads. <span class="venue">IEEE WASPAA</span>, Oct 2023 (demonstration).</li>
   <li>X. Yue, A. Nallanthighall, M. Mittal, A. Lu, <span class="me">K. Sarkar</span>, R. M. Corey, P. Smaragdis, A. C. Singer. 3D-Printed Acoustic Head Simulators that Talk and Move. <span class="venue">JASA</span> 153(3), 2023. <a href="https://doi.org/10.1121/10.0018071">[DOI]</a></li>
   <li>M. Mittal, <span class="me">K. Sarkar</span>, A. Lu, R. M. Corey, A. C. Singer. Source Separation Using Bandlimited External Microphones and a Microphone Array. <span class="venue">JASA</span> 153(3), 2023. <a href="https://doi.org/10.1121/10.0018131">[DOI]</a></li>
   <li>A. Lu, M. Mittal, <span class="me">K. Sarkar</span>, R. M. Corey, P. Smaragdis, A. C. Singer. Bandwidth Extension with Air and Body-Conduction Microphones for Speech Enhancement. <span class="venue">JASA</span> 153(3), 2023. <a href="https://doi.org/10.1121/10.0018129">[DOI]</a></li>
   <li>A. Nallanthighall, A. Lu, <span class="me">K. Sarkar</span>, M. Mittal, A. C. Singer. Mechanized Acoustic Panels for Variable Reverb Control. <span class="venue">JASA</span> 153(3), 2023.</li>
-  <li>M. Mittal, <span class="me">K. Sarkar</span>, R. M. Corey, A. C. Singer. Group Conversation Enhancement Using Distributed Microphone Arrays with Adaptive Binauralization. <span class="venue">JASA</span>, 2022. <a href="https://doi.org/10.1121/10.0015831">[DOI]</a></li>
-  <li>A. Lu, E. Moore, A. Nallanthighall, M. S. Sidhu, <span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, P. Smaragdis, A. C. Singer. Mechatronic Acoustic Research System for Generating Real Large-Scale Dynamic Datasets. <span class="venue">JASA</span>, 2022. <a href="https://doi.org/10.1121/10.0015511">[DOI]</a></li>
+  <li>M. Mittal, <span class="me">K. Sarkar</span>, R. M. Corey, A. C. Singer. Group Conversation Enhancement Using Distributed Microphone Arrays with Adaptive Binauralization. <span class="venue">JASA</span> 152(4), 2022. <a href="https://doi.org/10.1121/10.0015831">[DOI]</a></li>
+  <li>A. Lu, E. Moore, A. Nallanthighall, M. S. Sidhu, <span class="me">K. Sarkar</span>, M. Mittal, R. M. Corey, P. Smaragdis, A. C. Singer. Mechatronic Acoustic Research System for Generating Real Large-Scale Dynamic Datasets. <span class="venue">JASA</span> 152(4), 2022. <a href="https://doi.org/10.1121/10.0015511">[DOI]</a></li>
+  <li>E. Moore, A. Lu, G. Zhai, M. Mittal, <span class="me">K. Sarkar</span>, R. M. Corey, P. Smaragdis, A. C. Singer. Networked Robots for Remote Dynamic Acoustic Experiments. <span class="venue">IWAENC</span>, Sep 2022 (demonstration).</li>
 </ul>
 </details>
-
 <div class="pubs-sub">Theses</div>
 <ol class="pubs" style="list-style:none;padding-left:0">
   <li><span class="me">K. Sarkar</span>. <span class="ttl">Data-Driven Microphone-Array Shape Identification in Reverberant Environments.</span> M.S. thesis, UIUC, 2023. <a href="https://www.ideals.illinois.edu/items/129355">[PDF]</a></li>
   <li><span class="me">K. Sarkar</span>. <span class="ttl">Audio Recovery and Acoustic Source Localization through Laser Distance Sensors.</span> B.S. thesis, UIUC, 2021. <a href="https://www.ideals.illinois.edu/items/118107">[PDF]</a></li>
 </ol>
 
-<h3>Talks</h3>
+<h3>Talks and Posters</h3>
 <ul>
-  <li>An Empirical Comparison of Latent Adaptive Filters for Acoustic System Identification and Tracking. ASA Meeting, Dec 2025.<span class="tag award">Best Student Presentation</span></li>
-  <li>Performance-Weighted Blended FxLMS for Changing Secondary Paths. ASA Meeting, May 2025.</li>
   <li>How Convex-Combination Decoder Training Shapes Latent Adaptive Filter Dynamics. IEEE MLSP, Sep 2026 (poster).</li>
+  <li>An Empirical Comparison of Latent Adaptive Filters for Acoustic System Identification and Tracking. ASA Meeting, Dec 2025 (talk).<span class="tag award">Best Student Presentation</span></li>
+  <li>Latent FxLMS: Accelerating Active Noise Control with Neural Adaptive Filters. Forum Acusticum / EuroNoise, Jun 2025 (presentation).</li>
+  <li>Performance-Weighted Blended FxLMS for Changing Secondary Paths. ASA Meeting, May 2025 (talk).</li>
+</ul>
+</section>
+
+<section id="news">
+<h2>Recent Updates</h2>
+<ul class="news">
+  <li><span class="d">Sep 2026</span><span class="t">Presented our convex-combination decoder training paper at IEEE MLSP 2026.</span></li>
+  <li><span class="d">Apr 2026</span><span class="t">Passed my doctoral preliminary examination.</span></li>
+  <li><span class="d">Dec 2025</span><span class="t">Received the Best Student Presentation Award at the Acoustical Society of America meeting.</span></li>
+  <li><span class="d">Fall 2025</span><span class="t">Guest lecture on adaptive filtering and machine learning, ECE 516, University of Illinois Chicago.</span></li>
+  <li><span class="d">Jun 2025</span><span class="t">Presented Latent FxLMS at Forum Acusticum / EuroNoise 2025.</span></li>
+</ul>
+
+<h2>In the News</h2>
+<ul class="news">
+  <li><span class="d">Sep 2026</span><span class="t"><a href="https://news.stonybrook.edu/university/stony-brook-southampton-hosts-third-ocean-acoustics-summer-in-school-oasis-bootcamp/">Stony Brook Southampton hosts third Ocean Acoustics Summer in School (OASiS) bootcamp</a>. Stony Brook News.</span></li>
+  <li><span class="d">Mar 2024</span><span class="t"><a href="https://grainger.illinois.edu/news/stories/talking-heads">A new frontier in how we hear</a>. Grainger Engineering News, on the Augmented Listening Lab.</span></li>
+  <li><span class="d">Nov 2023</span><span class="t"><a href="https://ece.uic.edu/news-stories/when-the-cellphone-on-the-table-is-a-welcome-sight">When cellphones on the table are welcome</a>. UIC ECE News, on our IWAENC 2022 paper.</span></li>
+  <li><span class="d">Jul 2023</span><span class="t"><a href="https://acoustics.org/outstanding-student-authors/">Outstanding student authors</a>. Acoustics.org (ASA), featuring my POMA Student Paper Competition winning paper.</span></li>
 </ul>
 </section>
 
@@ -208,7 +265,7 @@
 <ul>
   <li><strong>Guest Lecturer</strong>, Adaptive Digital Filters (ECE 516), University of Illinois Chicago, Fall 2025. Lecture connecting adaptive filtering and machine learning.</li>
   <li><strong>Teaching Assistant</strong>, Information Theory (ECE 563), UIUC, Fall 2024.</li>
-  <li><strong>Teaching Assistant</strong>, Ocean Acoustics Summer in Southampton (OASiS) Bootcamp, Stony Brook University, 2025–2026.</li>
+  <li><strong>Teaching Assistant</strong>, Ocean Acoustics Summer in School (OASiS) Bootcamp, Stony Brook University, 2025–2026.</li>
   <li><strong>Course Assistant</strong>, Computer Systems Engineering (ECE 391) and Electronic Music Synthesis (ECE 402), UIUC, 2020–2021.</li>
   <li>Mentored an undergraduate thesis on adaptive cancellation of identified audio in hearing devices, and undergraduate collaborators on an automated acoustic data-collection platform.</li>
 </ul>
